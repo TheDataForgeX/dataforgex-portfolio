@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE Data ForgeX | Nikil Kumar</title>
+
+<style>
+:root {
+    --bg: #16002f;
+    --purple: #a020f0;
+    --neon: #d946ef;
+    --blue: #00d9ff;
+    --pink: #ff35d3;
+    --white: #f8eaff;
+    --panel: rgba(20, 5, 55, 0.78);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--white);
+    background:
+      radial-gradient(ellipse at 15% 15%, #7520be 0%, transparent 38%),
+      radial-gradient(ellipse at 85% 25%, #311080 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 85%, #451080 0%, transparent 45%),
+      linear-gradient(135deg, #17002f, #09051f 60%, #210044);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* CYBER BACKGROUND EFFECT */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: .32;
+    background-image:
+      linear-gradient(rgba(192,38,255,.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,217,255,.10) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 25px;
+    border: 1px solid #a020f0;
+    border-radius: 18px;
+    background: rgba(15, 0, 35, .75);
+    box-shadow: 0 0 25px #a020f055;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color: #fff;
+}
+
+.logo span {
+    color: #d946ef;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 600;
+}
+
+.navbar a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 30px 20px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px #d946ef;
+}
+
+.hero h1 span {
+    color: #d946ef;
+}
+
+.hero h2 {
+    color: var(--blue);
+    margin-top: 12px;
+    font-size: clamp(18px, 3vw, 30px);
+}
+
+.hero p {
+    margin: 18px auto;
+    max-width: 700px;
+    color: #e9caff;
+    font-size: 17px;
+}
+
+.typing {
+    color: #ff55e8;
+    font-weight: bold;
+    font-size: 19px;
+    min-height: 30px;
+}
+
+.badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.badge {
+    padding: 11px 20px;
+    border: 1px solid var(--neon);
+    border-radius: 30px;
+    background: rgba(160,32,240,.17);
+    box-shadow: 0 0 14px #a020f055;
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 22px;
+    margin-top: 12px;
+    align-items: start;
+}
+
+.dashboard > main {
+    align-self: start;
+    min-height: 0;
+}
+
+.profile {
+    text-align: center;
+    min-height: 0;
+    height: auto;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid #bd4aff;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 0 18px #a020f044;
+}
+
+.panel h2 {
+    color: #e8a1ff;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #8739b5;
+}
+
+.stat strong {
+    color: var(--blue);
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill {
+    padding: 8px 12px;
+    border: 1px solid #a020f0;
+    border-radius: 9px;
+    background: #37105e;
+    font-size: 13px;
+}
+
+.socials {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    background: #32104f;
+    border: 1px solid var(--blue);
+    border-radius: 9px;
+}
+
+/* PROFILE */
+
+.profile {
+    text-align: center;
+}
+
+.profile.panel {
+    padding: 28px 24px;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.profile-actions a {
+    display: inline-block;
+    padding: 11px 19px;
+    border-radius: 9px;
+    border: 1px solid var(--neon);
+    background: linear-gradient(135deg, #8525c8, #54128f);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.profile-actions a:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+    box-shadow: 0 0 18px #00d9ff66;
+}
+
+.profile h2 {
+    font-size: 42px;
+    color: white;
+    margin: 10px 0;
+}
+
+.profile h3 {
+    font-size: 25px;
+    color: #d946ef;
+    margin-bottom: 18px;
+}
+
+.profile p {
+    line-height: 1.8;
+    color: #e8d7ff;
+}
+
+/* PROJECT CARDS */
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin: 26px 0 18px;
+    color: #e8a1ff;
+    text-shadow: 0 0 15px #a020f0;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 380px));
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+}
+
+.project {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(18, 4, 45, .85);
+    border: 1px solid #c026ff;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 0 18px #a020f055;
+    transition: .3s;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 28px #d946ef99;
+    border-color: var(--blue);
+}
+
+.project h3 {
+    color: var(--blue);
+    margin: 15px 0;
+}
+
+.project p {
+    line-height: 1.7;
+    color: #e5d3ff;
+}
+
+.project a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    background: #8525c8;
+    padding: 10px 17px;
+    border-radius: 8px;
+    margin-top: 17px;
+}
+
+.project a:hover {
+    background: #c026ff;
+}
+
+/* ANALYTICS */
+
+.analytics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.analytics .panel {
+    text-align: center;
+}
+
+.analytics h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.analytics p {
+    font-size: 14px;
+    color: #e5d3ff;
+    line-height: 1.8;
+}
+
+/* CONTRIBUTION */
+
+.contribution {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.contribution img {
+    max-width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 55px 15px 35px;
+    color: #e8a1ff;
+}
+
+footer h2 {
+    font-size: 23px;
+    text-shadow: 0 0 15px #d946ef;
+}
+
+footer p {
+    margin-top: 15px;
+    color: var(--blue);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .projects,
+    .analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 500px) {
+    .hero { padding: 30px 14px 22px; }
+
+    .container {
+        padding: 12px;
+    }
+
+    .profile h2 {
+        font-size: 30px;
+    }
+
+    .profile h3 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+    <div class="logo">THE <span>Data ForgeX</span></div>
+
+    <div>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="portfolio">
+
+    <h1>THE <span>Data ForgeX</span></h1>
+
+    <h2>TRANSFORMING DATA INTO INTELLIGENCE</h2>
+
+    <p>Building intelligent solutions with Data Science, Artificial Intelligence and Machine Learning.</p>
+
+    <div class="typing" id="typing"></div>
+
+    <div class="badges">
+        <div class="badge">🎓 B.Tech (CSE)</div>
+        <div class="badge">📊 Data Science</div>
+        <div class="badge">⚙️ Machine Learning</div>
+        <div class="badge">📈 Data Analytics</div>
+        <div class="badge">🧠 AI Projects</div>
+    </div>
+
+</header>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="panel">
+            <h2>📊 DEV STATS</h2>
+
+            <div class="stat">
+                Public Repos
+                <strong>GitHub</strong>
+            </div>
+
+            <div class="stat">
+                Total Commits
+                <strong>GitHub</strong>
+            </div>
+
+            <div class="stat">
+                Stars Received
+                <strong>GitHub</strong>
+            </div>
+
+            <div class="stat">
+                Followers
+                <strong>GitHub</strong>
+            </div>
+        </div>
+
+        <div class="panel" id="skills">
+            <h2>🚀 LATEST SKILLS</h2>
+
+            <div class="skills">
+                <span class="skill">Python</span>
+                <span class="skill">SQL</span>
+                <span class="skill">Pandas</span>
+                <span class="skill">NumPy</span>
+                <span class="skill">Scikit-learn</span>
+                <span class="skill">Machine Learning</span>
+                <span class="skill">Streamlit</span>
+                <span class="skill">Git</span>
+            </div>
+        </div>
+
+        <div class="panel" id="contact">
+            <h2>🔗 CONNECT</h2>
+
+            <div class="socials">
+                <a href="https://github.com/TheDataForgeX">GitHub</a>
+                <a href="https://www.linkedin.com/">LinkedIn</a>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN PROFILE -->
+
+    <main>
+
+        <div class="panel profile">
+
+            <h2>NIKIL KUMAR</h2>
+
+            <h3>DATA SCIENCE & AI DEVELOPER</h3>
+
+            <p>
+                Computer Science Engineering student passionate about
+                transforming data into intelligence with code and creativity.
+            </p>
+
+            <p>
+                Exploring AI, Machine Learning, Data Analytics and
+                building real-world intelligent applications.
+            </p>
+
+            <div class="profile-actions">
+                <a href="#projects">View My Projects ↗</a>
+                <a href="https://github.com/TheDataForgeX" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+                <a href="#contact">Connect With Me ↗</a>
+            </div>
+
+        </div>
+
+        <h2 class="section-title" id="projects">◈ FEATURED PROJECTS</h2>
+
+<div class="projects">
+
+    <div class="project">
+        <h3>🌫️ Air Quality Analytics</h3>
+        <p>
+            AQI analysis and prediction using Machine Learning,
+            Random Forest and data visualization.
+        </p>
+        <p>Python • Pandas • Scikit-learn • Streamlit</p>
+        <a href="https://github.com/TheDataForgeX/air-quality-analytics">
+            View Project ↗
+        </a>
+    </div>
+
+</div>
+
+
+    </main>
+
+</div>
+
+
+
+
+<!-- ANALYTICS -->
+
+<h2 class="section-title" id="analytics">◈ GITHUB ANALYTICS</h2>
+
+<div class="analytics">
+
+    <div class="panel">
+        <h3>📊 GitHub Stats</h3>
+        <p>Explore repository activity, stars and contributions on GitHub.</p>
+        <a href="https://github.com/TheDataForgeX">
+            Open GitHub ↗
+        </a>
+    </div>
+
+    <div class="panel">
+        <h3>💻 Top Languages</h3>
+        <p>Explore the programming languages used across my repositories.</p>
+        <a href="https://github.com/TheDataForgeX">
+            View Languages ↗
+        </a>
+    </div>
+
+    <div class="panel">
+        <h3>📈 Contribution Graph</h3>
+        <p>Follow my development activity and coding journey.</p>
+        <a href="https://github.com/TheDataForgeX">
+            View Activity ↗
+        </a>
+    </div>
+
+</div>
+
+<!-- CONTRIBUTION -->
+
+<div class="panel contribution">
+    <h2>🐍 CONTRIBUTION JOURNEY</h2>
+    <p>Think • Analyze • Innovate • Build</p>
+    <br/>
+    <a href="https://github.com/TheDataForgeX">
+        Explore My GitHub Profile ↗
+    </a>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>THE DATA FORGEX</h2>
+    <p>TRANSFORMING DATA INTO INTELLIGENCE</p>
+    <br/>
+    <p>THINK • ANALYZE • INNOVATE • BUILD</p>
+    <br/>
+    <small>Created by Nikil Kumar | © 2026</small>
+</footer>
+
+</div>
+
+<script>
+const words = [
+    "DATA SCIENCE",
+    "MACHINE LEARNING",
+    "ARTIFICIAL INTELLIGENCE",
+    "DATA ANALYTICS",
+    "BUILDING INTELLIGENT SOLUTIONS"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const element = document.getElementById("typing");
+    const word = words[wordIndex];
+
+    if (!deleting) {
+        element.textContent = word.substring(0, ++charIndex);
+
+        if (charIndex === word.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+    } else {
+        element.textContent = word.substring(0, --charIndex);
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 45 : 90);
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
