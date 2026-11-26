@@ -101,7 +101,7 @@ body::before {
 
 .hero {
     text-align: center;
-    padding: 30px 20px 20px;
+    padding: 75px 20px 55px;
 }
 
 .hero h1 {
@@ -157,19 +157,7 @@ body::before {
     display: grid;
     grid-template-columns: 280px 1fr;
     gap: 22px;
-    margin-top: 12px;
-    align-items: start;
-}
-
-.dashboard > main {
-    align-self: start;
-    min-height: 0;
-}
-
-.profile {
-    text-align: center;
-    min-height: 0;
-    height: auto;
+    margin-top: 25px;
 }
 
 .panel {
@@ -240,36 +228,6 @@ body::before {
     text-align: center;
 }
 
-.profile.panel {
-    padding: 28px 24px;
-}
-
-.profile-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 22px;
-}
-
-.profile-actions a {
-    display: inline-block;
-    padding: 11px 19px;
-    border-radius: 9px;
-    border: 1px solid var(--neon);
-    background: linear-gradient(135deg, #8525c8, #54128f);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
-    transition: .25s ease;
-}
-
-.profile-actions a:hover {
-    transform: translateY(-3px);
-    border-color: var(--blue);
-    box-shadow: 0 0 18px #00d9ff66;
-}
-
 .profile h2 {
     font-size: 42px;
     color: white;
@@ -292,23 +250,18 @@ body::before {
 .section-title {
     text-align: center;
     font-size: 30px;
-    margin: 26px 0 18px;
+    margin: 55px 0 28px;
     color: #e8a1ff;
     text-shadow: 0 0 15px #a020f0;
 }
 
 .projects {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 380px));
-    justify-content: center;
-    align-items: stretch;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    width: 100%;
 }
 
 .project {
-    width: 100%;
-    max-width: 380px;
     background: rgba(18, 4, 45, .85);
     border: 1px solid #c026ff;
     border-radius: 18px;
@@ -417,8 +370,6 @@ footer p {
 }
 
 @media(max-width: 500px) {
-    .hero { padding: 30px 14px 22px; }
-
     .container {
         padding: 12px;
     }
@@ -441,7 +392,7 @@ footer p {
 <!-- NAVIGATION -->
 
 <nav class="navbar">
-    <div class="logo">THE <span>Data ForgeX</span></div>
+    <div class="logo">THE <span>Data ForgeX</span> //</div>
 
     <div>
         <a href="#portfolio">Portfolio</a>
@@ -538,7 +489,7 @@ footer p {
 
         <div class="panel profile">
 
-            <h2>NIKIL KUMAR</h2>
+            <h2>NIKIL KUMAR //</h2>
 
             <h3>DATA SCIENCE & AI DEVELOPER</h3>
 
@@ -552,15 +503,15 @@ footer p {
                 building real-world intelligent applications.
             </p>
 
-            <div class="profile-actions">
-                <a href="#projects">View My Projects ↗</a>
-                <a href="https://github.com/TheDataForgeX" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-                <a href="#contact">Connect With Me ↗</a>
-            </div>
-
         </div>
 
-        <h2 class="section-title" id="projects">◈ FEATURED PROJECTS</h2>
+    </main>
+
+</div>
+
+<!-- PROJECTS -->
+
+<h2 class="section-title" id="projects">◈ FEATURED PROJECTS</h2>
 
 <div class="projects">
 
@@ -576,15 +527,31 @@ footer p {
         </a>
     </div>
 
+    <div class="project">
+        <h3>🤖 AI Resume Analyzer</h3>
+        <p>
+            Resume analysis and job matching application
+            with automated skill identification.
+        </p>
+        <p>Python • NLP • Streamlit</p>
+        <a href="https://github.com/TheDataForgeX">
+            View Projects ↗
+        </a>
+    </div>
+
+    <div class="project">
+        <h3>🎙️ AI Voice Call Agent</h3>
+        <p>
+            Voice-based conversational AI assistant
+            powered by local language models.
+        </p>
+        <p>Python • Ollama • Llama 3.2 • FastAPI</p>
+        <a href="https://github.com/TheDataForgeX">
+            View Projects ↗
+        </a>
+    </div>
+
 </div>
-
-
-    </main>
-
-</div>
-
-
-
 
 <!-- ANALYTICS -->
 
